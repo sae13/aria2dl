@@ -8,8 +8,8 @@ android {
         applicationId = "com.saebm.aria2dl"
         minSdk = 23
         targetSdk = 35
-        versionCode = (System.getenv("ANDROID_VERSION_CODE") ?: "1").toInt()
-        versionName = System.getenv("ANDROID_VERSION_NAME") ?: "1.0.0"
+        versionCode = (System.getenv("ANDROID_VERSION_CODE") ?: "2").toInt()
+        versionName = System.getenv("ANDROID_VERSION_NAME") ?: "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

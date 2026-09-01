@@ -16,4 +16,11 @@ public class CommandBuilderTest {
     @Test public void rejectsInvalidWebUrl() { assertThrows(IllegalArgumentException.class,()->CommandBuilder.build("a","file:///x","","","/d")); }
     @Test public void rejectsInvalidProxy() { assertThrows(IllegalArgumentException.class,()->CommandBuilder.build("a","https://example.com","socks5://host","","/d")); }
     @Test public void rejectsUnclosedQuote() { assertThrows(IllegalArgumentException.class,()->CommandBuilder.parseArguments("--header \"x")); }
+    @Test public void resumePreservesOptionsAndPinsOutputFilename() {
+        DownloadRecord record=new DownloadRecord("same","https://example.com/a","socks5://127.0.0.1:1080","--header 'X: y'","/owned","saved.bin",DownloadRecord.FAILED,"","");
+        List<String> c=CommandBuilder.build("aria2c",record);
+        assertTrue(c.contains("-c")); assertTrue(c.contains("--out=saved.bin"));
+        assertTrue(c.contains("--dir=/owned")); assertTrue(c.contains("--all-proxy=socks5://127.0.0.1:1080"));
+        assertEquals("https://example.com/a",c.get(c.size()-1));
+    }
 }
